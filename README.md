@@ -3,7 +3,7 @@
 An interactive quiz web application built with HTML, CSS and JavaScript. Users can test their knowledge across different categories and question formats, receiving immediate feedback and a final score summary.
 
 ## Live Demo
-[View Live Project](https://your-username.github.io/your-repo-name/) *(replace with your GitHub Pages link)*
+https://lisabg7.github.io/Ankademin-Quiz/
 
 ---
 
