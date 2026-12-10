@@ -17,7 +17,7 @@ School project in JavaScript 1.
 
 ## Features
 
-- **Multiple Question Types:** Supports True/False (Yes/No), Single-Choice (4 options, 1 correct answer), and Multi-Select (4 options, multiple correct answers) questions.
+- **Multiple Question Types:** Supports True/False (Yes/No), Single-Choice (4 options, 1 correct answer), and Multiple-Choice (4 options, multiple correct answers) questions.
 - **Topic Categories:** Includes curated questions across themes such as Geography, Movies and Christmas.
 - **Custom Interactive UI:** Styled, accessible button-based answer cards with clear visual states for selected, correct, and incorrect answers.
 - **Score Tracking & Feedback:** Tracks user progress throughout the quiz and displays the final score along with a summary at the end.
