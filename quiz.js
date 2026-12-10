@@ -1,106 +1,7 @@
-// Light / Dark Mode
+// quiz.js
+    // Hanterar quizets logik
 
-const lightMode = document.querySelector(".light-mode");
-const toggleIcon = lightMode.querySelector("img");
-
-lightMode.addEventListener("click", () => {
-    const isDarkMode = document.body.classList.toggle("dark-mode");
-
-    toggleIcon.src = isDarkMode
-        ? "svg/toggle_on_35dp_1F1F1F_FILL0_wght400_GRAD0_opsz40.svg"
-        : "svg/toggle_off_35dp_1F1F1F_FILL0_wght400_GRAD0_opsz40.svg";
-
-    lightMode.setAttribute("aria-pressed", isDarkMode);
-});
-
-// Quiz App
-
-const questions = [
-    {
-        question: "What is the capital of Japan?",
-        answers: [
-            { text: "Bangkok", isCorrect: false },
-            { text: "Seoul", isCorrect: false },
-            { text: "Tokyo", isCorrect: true },
-            { text: "Beijing", isCorrect: false },
-        ]
-    },
-    {
-        question: "True or False: The Pacific Ocean is larger in area than the Atlantic Ocean.",
-        answers: [
-            { text: "True", isCorrect: true },
-            { text: "False", isCorrect: false },
-        ]
-    },
-    {
-        question: "Which continent is Egypt primarily located in?",
-        answers: [
-            { text: "South America", isCorrect: false },
-            { text: "Australia", isCorrect: false },
-            { text: "Africa", isCorrect: true },
-            { text: "Europe", isCorrect: false },
-        ]
-    },
-    {
-        question: "True or False: Canada shares a land border with the United States.",
-        answers: [
-            { text: "False", isCorrect: false },
-            { text: "True", isCorrect: true },
-        ]
-    },
-    {
-        question: "What is the official language of Brazil?",
-        answers: [
-            { text: "Portuguese", isCorrect: true },
-            { text: "French", isCorrect: false },
-            { text: "Italian", isCorrect: false },
-            { text: "Spanish", isCorrect: false },
-        ]
-    },
-    {
-        question: "Which of the following are oceans on Earth? (Select all that apply)",
-        multiple: true,
-        answers: [
-            { text: "Atlantic Ocean", isCorrect: true },
-            { text: "Sahara Desert", isCorrect: false },
-            { text: "Indian Ocean", isCorrect: true },
-            { text: "The Nile", isCorrect: false },
-        ]
-    },
-    {
-        question: "True or False: The Sahara Desert is located in northern Africa.",
-        answers: [
-            { text: "False", isCorrect: false },
-            { text: "True", isCorrect: true },
-        ]
-    },
-    {
-        question: "Which of the following countries are located in Europe? (Select all that apply)",
-        multiple: true,
-        answers: [
-            { text: "Norway", isCorrect: true },
-            { text: "New Zealand", isCorrect: false },
-            { text: "Spain", isCorrect: true },
-            { text: "Poland", isCorrect: true },
-        ]
-    },
-    {
-        question: "What is the capital city of Turkey?",
-        answers: [
-            { text: "Ankara", isCorrect: true },
-            { text: "Istanbul", isCorrect: false },
-            { text: "Athens", isCorrect: false },
-            { text: "Sofia", isCorrect: false },
-        ]
-    },
-    {
-        question: "True or False: The Equator passes through South America and Africa.",
-        answers: [
-            { text: "True", isCorrect: true },
-            { text: "False", isCorrect: false },
-        ]
-    }
-];
+// Alla element som används i quizet.
 
 const questionCounter = document.querySelector("#question-counter");
 const questionElement = document.querySelector("#question");
@@ -108,14 +9,21 @@ const answerBtn = document.querySelector("#answer-btn");
 const nextBtn = document.querySelector("#next-btn");
 const checkBtn = document.querySelector("#check-btn");
 const scoreCounter = document.querySelector("#score");
+const questionResultsElement = document.querySelector("#question-results");
+const homeLink = document.querySelector("#home-link");
+let answerOutcomes = [];
 
 let currentQuestionIndex = 0;
 let score = 0;
 let shuffledQuestions = [];
 
+// Denna funktionen uppdaterar poängräknaren på sidan.
+
 function updateScore() {
     scoreCounter.textContent = `Score: ${score}`;
 }
+
+// Denna funktionen startar quizet och blandar frågorna.
 
 function startQuiz() {
     currentQuestionIndex = 0;
@@ -133,9 +41,16 @@ function startQuiz() {
         shuffledQuestions[randomIndex] = temp;
     }
 
+    answerOutcomes = [];
+    questionResultsElement.replaceChildren();
+    
     nextBtn.innerHTML = "Next";
     showQuestion();
+    
+    homeLink.hidden = true;
 }
+
+// Denna funktionen visar frågorna och svarsalternativen på sidan.
 
 function showQuestion(){
     resetState();
@@ -166,6 +81,8 @@ function showQuestion(){
     }
 }
 
+// Denna funktionen kontrollerar svaren för frågor med flera svarsalternativ.
+
 function checkMultipleAnswers() {
     const buttons = Array.from(answerBtn.children);
     let allCorrect = true;
@@ -191,6 +108,8 @@ function checkMultipleAnswers() {
         score++;
     }
 
+    answerOutcomes[currentQuestionIndex] = allCorrect;
+
     updateScore();
 
     checkBtn.hidden = true;
@@ -205,9 +124,13 @@ const resetState = () => {
     checkBtn.hidden = true;
 };
 
+// Denna funktionen hanterar när ett svarsalternativ väljs.
+
 function selectAnswer(e){
     const selectedBtn = e.target;
     const correct = selectedBtn.dataset.isCorrect === "true";
+    answerOutcomes[currentQuestionIndex] = correct;
+
     if(correct){
         selectedBtn.classList.add("correct");
         score++;
@@ -229,15 +152,19 @@ function selectAnswer(e){
     showNextBtn();
 }
 
+// Denna funktionen visar nästa knapp när ett svar har valts.
+
 function showNextBtn() {
     if (currentQuestionIndex === questions.length - 1) {
         nextBtn.textContent = "Se resultat";
     } else {
-        nextBtn.textContent = "Next";
+        nextBtn.textContent = "Nästa fråga";
     }
 
     nextBtn.style.display = "block";
 }
+
+// Denna funktionen visar poängen och resultatet efter att quizet är klart.
 
 function showScore(){
     resetState();
@@ -264,9 +191,28 @@ function showScore(){
     questionElement.classList.remove("failed", "good", "excellent");
     questionElement.classList.add(resultClass);
 
-    nextBtn.textContent = "Play Again";
+    nextBtn.textContent = "Börja om";
     nextBtn.style.display = "block";
+    homeLink.hidden = false;
+
+    questionResultsElement.replaceChildren();
+
+    shuffledQuestions.forEach((question, index) => {
+        const isCorrect = answerOutcomes[index];
+        const item = document.createElement("li");
+
+        item.classList.add(
+            "question-result",
+            isCorrect ? "correct" : "incorrect"
+        );
+
+        item.textContent = `${isCorrect ? "Rätt" : "Fel"}: ${question.question}`;
+
+        questionResultsElement.appendChild(item);
+    });
 }
+
+// Denna funktionen hanterar vad som händer när nästa knapp klickas.
 
 function handleNextBtn(){
     currentQuestionIndex++;
@@ -285,5 +231,7 @@ nextBtn.addEventListener("click", () => {
         startQuiz();
     }
 })
+
+// Til slut startar vi quizet när sidan laddas.
 
 startQuiz();

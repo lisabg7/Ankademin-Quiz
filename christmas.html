@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankademin Quiz</title>
+    <script src="christmas-questions.js" defer></script>
+    <script src="quiz.js" defer></script>
+    <script src="theme.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="light-mode" type="button" aria-label="Dark Mode" aria-pressed="false">
+        <img src="svg/toggle_off_35dp_1F1F1F_FILL0_wght400_GRAD0_opsz40.svg" alt="">
+    </button>
+    <div id="quiz-card">
+        <h1>Ankademin Quiz</h1>
+        <div class="quiz">
+            <p id="question-counter"></p>
+            <h2 id="question"></h2>
+            <ol id="question-results" aria-label="Resultat per fråga"></ol>
+            <div id="answer-btn">
+            </div>
+            <button id="check-btn" hidden>Kontrollera svar</button>
+            <button id="next-btn"></button>
+            <a id="home-link" href="index.html" hidden>
+                Välj en annan kategori
+            </a>
+            <div id="score-counter">
+                <p id="score"></p>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
