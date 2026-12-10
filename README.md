@@ -4,7 +4,11 @@ An interactive quiz web application built with HTML, CSS and JavaScript. Users c
 
 School project in JavaScript 1.
 
+<br>
+
 ![](images/quiz-preview.png)
+
+<br>
 
 ## Live Demo
 [View Live Demo](https://lisabg7.github.io/Ankademin-Quiz/)
