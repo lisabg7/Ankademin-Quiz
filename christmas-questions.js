@@ -67,7 +67,7 @@ const questions = [
         ]
     },
     {
-        question: "Vilka av följande ingredienser används traditionellt för att krydda glögg och pepparkakor?",
+        question: "Vilka av följande ingredienser används traditionellt för att krydda glögg och pepparkakor? (Välj alla som gäller)",
         multiple: true,
         answers: [
             { text: "Kanel", isCorrect: true },
@@ -77,7 +77,7 @@ const questions = [
         ]
     },
     {
-        question: "Vilka av följande karaktärer förekommer i den första Ensam hemma-filmen från 1990?",
+        question: "Vilka av följande karaktärer förekommer i den första Ensam hemma-filmen från 1990? (Välj alla som gäller)",
         multiple: true,
         answers: [
             { text: "Kevin McCallister", isCorrect: true },

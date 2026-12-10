@@ -4,6 +4,7 @@
 // Alla element som används i quizet.
 
 const questionCounter = document.querySelector("#question-counter");
+const quizProgress = document.querySelector("#quiz-progress");
 const questionElement = document.querySelector("#question");
 const answerBtn = document.querySelector("#answer-btn");
 const nextBtn = document.querySelector("#next-btn");
@@ -11,6 +12,7 @@ const checkBtn = document.querySelector("#check-btn");
 const scoreCounter = document.querySelector("#score");
 const questionResultsElement = document.querySelector("#question-results");
 const homeLink = document.querySelector("#home-link");
+
 let answerOutcomes = [];
 
 let currentQuestionIndex = 0;
@@ -20,7 +22,7 @@ let shuffledQuestions = [];
 // Denna funktionen uppdaterar poängräknaren på sidan.
 
 function updateScore() {
-    scoreCounter.textContent = `Score: ${score}`;
+    scoreCounter.textContent = `Poäng: ${score}`;
 }
 
 // Denna funktionen startar quizet och blandar frågorna.
@@ -56,9 +58,13 @@ function showQuestion(){
     resetState();
     const currentQuestion = shuffledQuestions[currentQuestionIndex];
     const questionNum = currentQuestionIndex + 1;
-    questionCounter.textContent = `Question ${questionNum} of ${questions.length}`;
+    questionCounter.textContent = `Fråga ${questionNum} av ${questions.length}`;
     questionElement.textContent = currentQuestion.question;
     questionElement.classList.remove("failed", "good", "excellent");
+
+    quizProgress.max = questions.length;
+    quizProgress.value = questionNum;
+    quizProgress.hidden = false;
 
     currentQuestion.answers.forEach(answer => {
     const button = document.createElement("button");
@@ -206,9 +212,18 @@ function showScore(){
             isCorrect ? "correct" : "incorrect"
         );
 
-        item.textContent = `${isCorrect ? "Rätt" : "Fel"}: ${question.question}`;
+        const correctAnswers = question.answers
+        .filter(answer => answer.isCorrect)
+        .map(answer => answer.text)
+        .join(", ");
+
+    item.textContent = `${isCorrect ? "Rätt" : "Fel"}: ${question.question}${
+        isCorrect ? "" : `\nRätt svar: ${correctAnswers}`
+    }`;
 
         questionResultsElement.appendChild(item);
+
+        quizProgress.hidden = true;
     });
 }
 

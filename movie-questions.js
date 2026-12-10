@@ -10,7 +10,7 @@ const questions = [
         ]
     },
     {
-        question: "Har den japanske regissören Hayao Miyazaki meddelat att Min granne Totoro var den allra sista filmen han regisserade innan han gick i pension?",
+        question: "Spelade Leonardo DiCaprio huvudrollen i filmen American Psycho från år 2000?",
         answers: [
             { text: "Ja", isCorrect: false },
             { text: "Nej", isCorrect: true },
@@ -51,7 +51,7 @@ const questions = [
         ]
     },
     {
-        question: "Vilka av följande filmer är regisserade av Wes Anderson?",
+        question: "Vilka av följande filmer är regisserade av Wes Anderson? (Välj alla som gäller)",
         multiple: true,
         answers: [
             { text: "The Grand Budapest Hotel", isCorrect: true },
@@ -61,7 +61,7 @@ const questions = [
         ]
     },
     {
-        question: "Vilka av följande TV-serier är animerade?",
+        question: "Vilka av följande TV-serier är animerade? (Välj alla som gäller)",
         multiple: true,
         answers: [
             { text: "Family Guy", isCorrect: true },
@@ -80,7 +80,7 @@ const questions = [
         ]
     },
     {
-        question: "Vilka av följande filmer är regisserade av Quentin Tarantino?",
+        question: "Vilka av följande filmer är regisserade av Quentin Tarantino? (Välj alla som gäller)",
         multiple: true,
         answers: [
             { text: "Pulp Fiction", isCorrect: true },

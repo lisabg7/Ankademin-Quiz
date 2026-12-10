@@ -74,7 +74,7 @@ const questions = [
         ]
     },
     {
-        question: "Vilka av följande städer är huvudstäder?",
+        question: "Vilka av följande städer är huvudstäder? (Välj alla som gäller)",
         multiple: true,
         answers: [
             { text: "Madrid", isCorrect: true },
