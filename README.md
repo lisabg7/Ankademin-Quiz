@@ -2,6 +2,8 @@
 
 An interactive quiz web application built with HTML, CSS and JavaScript. Users can test their knowledge across different categories and question formats, receiving immediate feedback and a final score summary.
 
+School project in JavaScript 1.
+
 ## Live Demo
 https://lisabg7.github.io/Ankademin-Quiz/
 
@@ -13,6 +15,7 @@ https://lisabg7.github.io/Ankademin-Quiz/
 - **Topic Categories:** Includes curated questions across themes such as Geography, Movies and Christmas.
 - **Custom Interactive UI:** Styled, accessible button-based answer cards with clear visual states for selected, correct, and incorrect answers.
 - **Score Tracking & Feedback:** Tracks user progress throughout the quiz and displays the final score along with a summary at the end.
+- **Light Mode & Dark Mode:** Lets the user toggle between light and dark mode.
 
 ---
 
